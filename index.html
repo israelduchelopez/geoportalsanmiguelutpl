@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Geoportal San Miguel | Profesional</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="header-icon">🗺️</div>
+                <div class="header-titles">
+                    <h1>San Miguel</h1>
+                    <span class="subtitle">Geoportal v2.5</span>
+                </div>
+            </div>
+
+            <div class="sidebar-content custom-scroll">
+                
+                <div class="panel-section">
+                    <h3 class="section-title">Detalles del Reporte</h3>
+                    
+                    <div id="location-status" class="status-box status-neutral">
+                        📍 Ubicación no definida
+                    </div>
+
+                    <button id="btn-cancel" class="btn btn-red btn-full" style="display: none;">
+                        ✖ Cancelar y borrar punto
+                    </button>
+
+                    <div class="form-group">
+                        <label class="input-label">Solicitante</label>
+                        <input type="text" id="inpNombre" class="form-input" placeholder="Ej: Juan Pérez">
+                        
+                        <label class="input-label">Tipo de Servicio</label>
+                        <select id="inpTipo" class="form-input form-select">
+                            <option value="" disabled selected>Seleccione...</option>
+                            <option value="Agua Potable">💧 Agua Potable</option>
+                            <option value="Alcantarillado">🚽 Alcantarillado</option>
+                            <option value="Vialidad">🛣️ Vialidad</option>
+                            <option value="Basura">🗑️ Recolección de Basura</option>
+                            <option value="Alumbrado">💡 Alumbrado Público</option>
+                            <option value="Riesgos">⚠️ Riesgos</option>
+                            <option value="Otros">📝 Otros</option>
+                        </select>
+                        
+                        <label class="input-label">Descripción</label>
+                        <textarea id="inpDesc" class="form-input form-textarea" placeholder="Describa el problema aquí..."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary-action btn-full" id="btn-send">
+                        ENVIAR REPORTE
+                    </button>
+                </div>
+
+                <div class="panel-section">
+                    <h3 class="section-title">Capas Temáticas</h3>
+                    <div id="layers-list" class="layers-container">
+                        </div>
+                    <div id="layer-msg" class="error-message" style="display:none;"></div>
+                </div>
+            </div>
+        </aside>
+
+        <main id="map-container">
+            <div class="map-toolbar">
+                <button id="btn-top-gps" class="tool-btn" title="Usar mi ubicación actual">
+                    📡 Usar mi GPS
+                </button>
+                <button id="btn-top-pick" class="tool-btn" title="Seleccionar punto en el mapa">
+                    📍 Seleccionar Punto
+                </button>
+            </div>
+
+            <div id="map"></div>
+        </main>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
